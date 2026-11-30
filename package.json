@@ -1,0 +1,12 @@
+{
+  "name": "yuansheng",
+  "version": "1.0.0",
+  "description": "本地批量音视频转写",
+  "private": true,
+  "main": "main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "build:portable": "node portable/build.cjs",
+    "build:installer": "node portable/build.cjs --installer"
+  }
+}

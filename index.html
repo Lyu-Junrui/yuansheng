@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>原声转写</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="renderer.js"></script>
+</head>
+<body>
+  <header class="appbar">
+    <div class="brand">
+      <span class="brand-mark" data-icon="wave"></span>
+      <span class="brand-copy"><strong>原声转写</strong><small>本地音频 · 视频转写</small></span>
+    </div>
+    <div id="engine-status" class="engine" role="status"><span class="status-dot" aria-hidden="true"></span><span id="engine-label">检查本地引擎</span></div>
+  </header>
+
+  <main>
+    <section class="page-heading" aria-labelledby="page-title">
+      <div class="page-titles">
+        <h1 id="page-title">批量转写</h1>
+        <p>添加音频或视频，生成带时间和说话人的文字稿。</p>
+      </div>
+      <button id="start" class="button primary" disabled><span data-icon="play"></span><span id="start-label">开始转写</span></button>
+    </section>
+
+    <section class="intake" aria-label="导入媒体">
+      <button class="drop" id="drop">
+        <span class="drop-art" data-icon="upload"></span>
+        <span class="drop-copy"><strong>拖入音频或视频</strong><small>支持多选 · WAV、MP3、M4A、MP4、MOV、MKV 等</small></span>
+        <span class="choose"><span data-icon="plus"></span>选择文件</span>
+      </button>
+      <div class="notice" id="notice" role="status" hidden></div>
+    </section>
+
+    <div class="workspace">
+      <section class="panel queue" aria-labelledby="queue-title">
+        <div class="panel-head">
+          <div class="panel-titles"><h2 id="queue-title">转写队列</h2><p id="queue-summary">0 个文件</p></div>
+          <button id="export-all" class="button subtle" disabled><span data-icon="download"></span>批量导出</button>
+        </div>
+        <div class="list-head" aria-hidden="true"><span>文件</span><span>状态</span><span></span></div>
+        <ul id="jobs" class="jobs" aria-label="转写任务列表"></ul>
+        <div id="empty-queue" class="empty"><span class="empty-icon" data-icon="layers"></span><strong>队列为空</strong><p>导入文件后，可在这里查看转写进度。</p></div>
+      </section>
+
+      <section class="panel transcript" aria-labelledby="transcript-title">
+        <div class="panel-head">
+          <div class="panel-titles"><h2 id="transcript-title">转写结果</h2><p id="result-summary">时间 · 说话人 · 文本</p></div>
+          <div class="result-actions">
+            <button id="copy" class="button icon-button" title="复制全文" aria-label="复制全文" disabled><span data-icon="copy"></span></button>
+            <button id="export-one" class="button subtle" disabled><span data-icon="download"></span>导出 TXT</button>
+          </div>
+        </div>
+        <div id="result"></div>
+      </section>
+    </div>
+
+    <footer><span><span data-icon="lock"></span>媒体与转写内容仅在本机处理</span><span>Qwen3-ASR 1.7B <i></i> sherpa-onnx</span></footer>
+  </main>
+</body>
+</html>
